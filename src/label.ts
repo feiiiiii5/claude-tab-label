@@ -48,7 +48,8 @@ export function shorten(text: string, max: number): string {
 
 export const DEFAULT_MIN_CHARS = 6;
 
-const SLASH_COMMAND = /^\/[^/\s]+(?:\s|$)/;
+// A bare "/" is an unfinished command, not a path, so the name part may be empty.
+const SLASH_COMMAND = /^\/[^/\s]*(?:\s|$)/;
 const CODE_FENCE_LINE = /^`{3,}\S*$/;
 const PASTE_PLACEHOLDER_LINE = /^\[(?:Image|Pasted text) #\d+(?: [^\]]+)?\]$/i;
 

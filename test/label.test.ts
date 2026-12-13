@@ -43,14 +43,14 @@ test("labelFrom skips short replies and slash commands", () => {
   assert.equal(labelFrom("   "), null);
 });
 
-for (const prompt of ["/var/log/app.log what is this", "/etc/hosts check this", "/tmp/"]) {
+for (const prompt of ["/var/log/app.log what is this", "/etc/hosts check this", "/tmp/", "/etc/nginx/nginx.conf 이 설정 확인해줘"]) {
   test(`labelFrom keeps a path-leading prompt: ${prompt}`, () => {
     assert.equal(labelFrom(prompt, 0), prompt);
   });
 }
 
 test("labelFrom still ignores slash commands with arguments", () => {
-  for (const prompt of ["/compact", "/review 12", "/plugin:cmd arg", "/mcp__srv__prompt", "/review /tmp/log"]) {
+  for (const prompt of ["/compact", "/review 12", "/plugin:cmd arg", "/mcp__srv__prompt", "/review /tmp/log", "/", "/ "]) {
     assert.equal(labelFrom(prompt, 0), null);
   }
 });
